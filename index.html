@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Niharika 🌹</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(120deg, #ff4d6d, #ff85a2);
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 35px;
+    border-radius: 25px;
+    max-width: 420px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    animation: pop 1s ease;
+}
+
+@keyframes pop {
+    from {transform: scale(0.5); opacity: 0;}
+    to {transform: scale(1); opacity: 1;}
+}
+
+button {
+    margin: 12px;
+    background: white;
+    color: #ff4d6d;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffe0e6;
+    transform: scale(1.1);
+}
+
+#reject {
+    position: absolute;
+}
+
+#message {
+    margin-top: 20px;
+    font-weight: bold;
+    animation: fade 1s ease;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(100vh) scale(0.5);
+        opacity: 0;
+    }
+    50% {opacity: 1;}
+    100% {
+        transform: translateY(-10vh) scale(1.2);
+        opacity: 0;
+    }
+}
+
+/* Music (hidden but working) */
+.music {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    opacity: 0.2;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Music -->
+<div class="music">
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/VdQY7BusJNU?autoplay=1&loop=1&playlist=VdQY7BusJNU"
+allow="autoplay">
+</iframe>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h1>🌹 Happy Rose Day Niharika 🌹</h1>
+
+        <p>
+            I could have sent you a rose…<br>
+            But I wanted to do something that makes you smile instantly 😌
+        </p>
+
+        <p>
+            🌹 <b>Rose Quality Check:</b><br>
+            • As cute as you ✔<br>
+            • Impossible to ignore ✔😉<br>
+            • Comes with my heart ✔💖
+        </p>
+
+        <p>
+            So tell me…<br>
+            Will you accept this rose? 😏
+        </p>
+
+        <button onclick="acceptRose()">Accept 🌹</button>
+        <button id="reject" onmouseover="moveReject()">Reject ❌</button>
+
+        <div id="message"></div>
+    </div>
+</div>
+
+<script>
+function acceptRose() {
+    document.getElementById("message").innerHTML =
+    "I knew it 😌💖<br>Niharika, this rose is officially yours 🌹<br><br>Also… you just made my heart very happy 😉";
+}
+
+function moveReject() {
+    let btn = document.getElementById("reject");
+    btn.style.top = Math.random() * 80 + "vh";
+    btn.style.left = Math.random() * 80 + "vw";
+}
+
+// Floating hearts
+for (let i = 0; i < 25; i++) {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDelay = Math.random() * 6 + "s";
+    heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
